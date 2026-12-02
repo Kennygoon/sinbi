@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>귀농 후 첫 수확 산지직송 단감·대봉감 주문</title>
+<title>신비단감농원 · 2026년 단감·대봉감 주문 마감</title>
 <meta name="description" content="노령산맥 산지직송 단감·대봉감. 대봉감 11.5kg, 단감 특품 5kg·상품 10kg·보통 10kg 주문 · 입금 순서대로 배송">
 <meta property="og:title" content="귀농 후 첫 수확 산지직송 단감·대봉감">
 <meta property="og:description" content="노령산맥의 맑은 바람과 큰 일교차로 키운 단감, 온라인 주문">
@@ -131,9 +131,40 @@
   footer{padding:26px 16px 120px;color:var(--muted);font-size:12.5px;text-align:center}
   footer p{margin:3px 0}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  /* 주문 마감 화면 */
+  body.closed .hero, body.closed .hero-cta, body.closed main, body.closed .dock{display:none!important}
+  .closed-box{max-width:760px;margin:0 auto;padding:28px 16px 8px}
+  .closed-box .badge{display:inline-block;background:#8c1d18;color:#fff;font-weight:900;border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:12px}
+  .closed-box h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:#3b2a14}
+  .closed-box .alert{background:#fff1f0;border:1.5px solid #f0b4ad;color:#8c1d18;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.7;margin-bottom:18px}
+  .closed-box .alert p{margin:0 0 8px}.closed-box .alert p:last-child{margin:0}
+  .closed-box .thanks{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;font-size:16px;line-height:1.85;color:#3b2a14}
+  .closed-box .thanks p{margin:0 0 12px}
+  .closed-box .thanks .sig{text-align:right;font-weight:800;margin-top:6px}
 </style>
 </head>
 <body>
+
+<section class="closed-box" id="closedNotice" hidden>
+  <span class="badge">2026년 주문 마감</span>
+  <h1>올해 수확한 단감·대봉감은<br>모두 판매되어 주문을 마감했습니다</h1>
+  <div class="alert">
+    <p>늦게 배송되거나 누락되어 환불하신 분들에게 먼저 사과드립니다.</p>
+    <p>또한 구글의 특성상 개인정보동의 체크박스에 체크하지 않는 분들은 등록이 안 되어 있습니다.</p>
+    <p><b>12월 4일까지 기다려 보시고 배송이 안 된 분들은 문자로 주시면 환불하겠습니다.</b><br>문자 <a id="closedSms" href="sms:01043283002" style="color:#8c1d18;font-weight:900">010-4328-3002</a></p>
+  </div>
+  <div class="thanks">
+    <p><b>[2026년 수확 단감·대봉감 전량 완판 감사 인사]</b></p>
+    <p>안녕하세요, 전남 장성 신비단감농원 주인장 '신비' 김상호입니다.</p>
+    <p>올해 첫 귀농이라 서툰 점도 많고 여러 어려움이 있었지만, 시사타파·이명수 휴먼스토리·시사공장 세 채널 시청자분들의 뜨거운 성원 덕분에 올해 수확한 감을 모두 소진했습니다.</p>
+    <p>정말 실수도 많았고 몸도 마음도 숨가빴던 두 달이었습니다. 그래도 다행히 첫 수확에 손해 보지 않고 딱 본전은 했네요. 동네 어르신들께서 "첫 농사에 본전 했으면 대성공"이라고 다독여 주시니 그 말씀에 큰 위안과 보람을 얻습니다.</p>
+    <p>귀농 첫해의 설렘과 정성을 담아 키운 상서·지로·부유 단감과 대봉감을 믿고 주문해 주시고, 맛있게 드셨다는 따뜻한 후기까지 보내주신 모든 분께 진심으로 머리 숙여 감사드립니다. 여러분께서 보내주신 응원에 힘입어 올해 농사를 기쁘게 마무리할 수 있었습니다.</p>
+    <p>준비한 물량이 모두 소진되어 올해 주문 신청서는 이것으로 마감합니다. 올해의 실수와 경험을 밑거름 삼아, 내년에는 한층 더 달콤하고 건강한 장성 단감으로 보답하겠습니다.</p>
+    <p>부쩍 추워진 날씨에 늘 건강하시고 평안하시길 기원합니다. 진심으로 고맙습니다.</p>
+    <p class="sig">- 신비단감농원 김상호 올림 -</p>
+  </div>
+  <div style="text-align:center;margin-top:16px"><button type="button" id="closedLookup" style="border:0;background:none;color:#c85a0b;font-weight:800;font-size:16px;text-decoration:underline;cursor:pointer;padding:8px">📦 주문 및 출고 현황 조회</button></div>
+</section>
 
 <div class="demo" id="demoBanner" hidden>미리보기 모드 · 주문 서버가 연결되지 않아 입력한 내용이 저장되지 않습니다</div>
 
@@ -157,7 +188,7 @@
     <div class="err" id="lkErr" role="alert"></div>
     <div id="lkResult" class="olist" style="margin-top:14px"></div>
     <p class="hint">주문 내역과 출고(발송) 현황을 보여드립니다. 주문 내용을 확인하실 수 있도록 받는 분 전화번호와 주소는 전체를 보여드리고, 받는 분 이름은 일부만 보여드립니다.</p>
-    <div class="notice" style="margin-top:12px;text-align:center"><b>주문 취소나 변경을 원하시면</b><br>아래 전화번호로 문자 주세요.<br><a id="lkSms" href="sms:01043283002" style="font-size:22px;font-weight:900;color:#c85a0b;text-decoration:none">010-4328-3002</a></div>
+    <div class="notice" style="margin-top:12px;text-align:center"><b>주문 내역이 없다면, 신청이 완료되지 않은 것이오니,</b><br>아래 전화번호로 문자주세요.<br><a id="lkSms" href="sms:01043283002" style="font-size:22px;font-weight:900;color:#c85a0b;text-decoration:none">010-4328-3002</a></div>
   </div>
 </section>
 
@@ -311,6 +342,7 @@ const PRODUCTS = [
   { key:'grade',   name:'상품 10kg', tag:'', desc:'중과 58~60과 · 3단 포장',  price:34000, ship:'택배비 5,000원 포함' },
   { key:'normal',  name:'보통 10kg', tag:'', desc:'소과 · 막 포장',            price:19000, ship:'택배비 5,000원 포함' },
 ];
+const ORDERS_OPEN = false;   // true 로 바꾸면 주문을 다시 받습니다(Code.gs 의 ORDERS_OPEN 도 같이)
 const BANK = { bank:'농협', number:'351-1415-0583-53', holder:'김상호 신비단감농원' };
 const CONTACT_PHONE = '010-4328-3002';
 // 통신판매업 신고 후 채우면 하단에 자동 표시됩니다. 비워 두면 표시하지 않습니다.
@@ -667,7 +699,12 @@ if('IntersectionObserver' in window){
   $('footer').innerHTML = parts.join('');
 })();
 
-renderProducts(); syncProducts(); loadStock();
+renderProducts(); syncProducts();
+if(ORDERS_OPEN){ loadStock(); }
+else{
+  document.body.classList.add('closed'); $('closedNotice').hidden = false;
+  $('closedLookup').addEventListener('click', () => { const b = $('lookup'); b.hidden = !b.hidden; if(!b.hidden) b.scrollIntoView({behavior:'smooth', block:'start'}); });
+}
 if(!API_URL) $('demoBanner').hidden = false;
 </script>
 </body>
